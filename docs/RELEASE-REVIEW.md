@@ -1,4 +1,4 @@
-# v0.1.1 release review / 发布核对
+# v0.1.2 release review / 发布核对
 
 ## Included
 
@@ -26,3 +26,10 @@
 - Repeated all 12 isolated Herdr App 0.1.21 checks. Each exited with code 0.
 - Inspected the 1920 × 868 sample PNG. Checked the palette function on light and dark backgrounds.
 - This is a community preview by HyprRion. The sample image is illustrative; live Git Graph interactions and theme rendering on a receiving machine remain unverified.
+
+## v0.1.2 licensing adoption
+
+- Added the fixed MITNC-1.0 text from `the-shop/mitnc` commit `c60939f0d38bcd3368c16680de33d2cf96adb87a`.
+- Limited MITNC to new HyprRion-owned material after baseline 226c36a and preserved all upstream component licenses.
+- Left the published v0.1.0 and v0.1.1 tags unchanged.
+- Added `CLAUDE.md` as a repository policy statement. The license remains the authoritative legal text.

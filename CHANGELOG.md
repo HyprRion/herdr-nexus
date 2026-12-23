@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — Licensing update
+
+- Added MITNC-1.0 for new HyprRion-owned contributions starting in this release.
+- Preserved Apache-2.0, MIT, ISC and OFL terms for historical and third-party material.
+- Added CLAUDE.md and a file-level licensing scope document.
+
 ## 0.1.1 — Git Graph preview
 
 - Show a sample branch history and working tree in the right sidebar of the preview.

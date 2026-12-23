@@ -1,6 +1,6 @@
 # Herdr Nexus
 
-[简体中文](README.zh-CN.md) · [Install](docs/INSTALL.md) · [Licenses](THIRD-PARTY-NOTICES.md) · [Release review](docs/RELEASE-REVIEW.md)
+[简体中文](README.zh-CN.md) · [License scope](LICENSE-SCOPE.md) · [Install](docs/INSTALL.md) · [Licenses](THIRD-PARTY-NOTICES.md) · [Release review](docs/RELEASE-REVIEW.md)
 
 A Herdr Desktop layout for ultrawide displays, parallel coding agents and SSH workspaces. A community project maintained by HyprRion.
 
@@ -48,4 +48,4 @@ Switch to another layout before running `.\uninstall.ps1`. It archives Nexus fil
 
 ## License
 
-Original changes use Apache-2.0. Upstream components retain their respective licenses. See [third-party notices](THIRD-PARTY-NOTICES.md).
+Starting with v0.1.2, new original contributions owned by HyprRion are source-available under [MITNC-1.0](LICENSE-MITNC-1.0). Section 2 excludes Anthropic and other defined parties. Independent users may choose their own tools for their own non-Anthropic purposes. Earlier Apache-2.0 grants and [third-party licenses](THIRD-PARTY-NOTICES.md) remain intact. See [license scope](LICENSE-SCOPE.md).

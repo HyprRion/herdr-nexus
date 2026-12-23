@@ -1,9 +1,9 @@
-# Herdr Nexus v0.1.1 — Git Graph preview
+# Herdr Nexus v0.1.2 — Licensing update
 
-左下角的橙色 Git 图标可打开右侧 Git Graph。新版样图展示分支合并、标签和工作区变更。深浅主题分别配色，保留 A / M / D / U 标记；文件树修复了双方新增或双方删除同一文件时的冲突识别。
+This Windows preview updates licensing and documentation. The layout and Mods are unchanged from v0.1.1. Existing users do not need to reinstall.
 
-Open Git Graph from the orange Git icon. The illustrated preview shows branch history and working-tree changes. New light and dark palettes distinguish branch lanes and file states. Files now reports both-added and both-deleted conflicts as U.
+New original contributions owned by HyprRion are source-available under MITNC-1.0 starting with this change. Earlier Apache-2.0 grants and all upstream licenses remain intact. See [license scope](https://github.com/HyprRion/herdr-nexus/blob/v0.1.2/LICENSE-SCOPE.md) for mixed files, the Anthropic exclusion and the independent-user provision.
 
-**Windows preview** · Download herdr-nexus-v0.1.1.zip, extract it and read docs/INSTALL.md before using PowerShell 7.2+. Existing Nexus installs must be archived before reinstalling. For an unmodified v0.1.0 install, the changed runtime files are mods/nexus-git/main.js, mods/nexus-git/git-logic.js, mods/nexus-tools/main.js and mods/nexus-files/main.js.
+本次更新仅涉及许可、文档和安装提示中的版本号，无需重新安装。自本次变更起，HyprRion 拥有版权的新增原创内容采用 MITNC-1.0。此前已授予的 Apache-2.0 权利和第三方许可继续有效。
 
-All 12 Mods passed isolated load checks on Herdr App 0.1.21. A clean-machine installation and live SSH interactions remain unverified. See docs/RELEASE-REVIEW.md and THIRD-PARTY-NOTICES.md.
+For a new installation, extract herdr-nexus-v0.1.2.zip and read docs/INSTALL.md. Requires Windows and PowerShell 7.2+. Installation on a fresh machine and live SSH interactions remain unverified.

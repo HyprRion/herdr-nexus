@@ -1,6 +1,6 @@
 # Herdr Nexus
 
-[English](README.md) · [安装指南](docs/INSTALL.md) · [组件与许可](THIRD-PARTY-NOTICES.md) · [发布检查](docs/RELEASE-REVIEW.md)
+[English](README.md) · [许可范围](LICENSE-SCOPE.md) · [安装指南](docs/INSTALL.md) · [组件与许可](THIRD-PARTY-NOTICES.md) · [发布检查](docs/RELEASE-REVIEW.md)
 
 为超宽屏、多 Agent 并行开发和 SSH 工作打造的 Herdr Desktop 布局。
 
@@ -80,6 +80,6 @@ herdr-app do layout.switch --name herdr-nexus
 
 ## 致谢与许可
 
-本仓库原创改动采用 Apache-2.0。第三方文件继续遵循自身许可。Herdr 提供底层窗口与 Mod API，社区 Editor、Git Graph、Revive 和图标项目提供了可复用的实现。
+从 v0.1.2 起，HyprRion 拥有版权的新增原创内容采用 [MITNC-1.0](LICENSE-MITNC-1.0)。该许可公开源码，第 2 条排除 Anthropic 等特定主体。独立用户为自身目的、非代表 Anthropic 使用时，仍可自行选择工具。此前已授予的 Apache-2.0 权利和第三方许可继续有效。
 
-详见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 和[第三方说明](THIRD-PARTY-NOTICES.md)。
+详见[许可范围](LICENSE-SCOPE.md)、[署名](NOTICE)和[第三方说明](THIRD-PARTY-NOTICES.md)。
