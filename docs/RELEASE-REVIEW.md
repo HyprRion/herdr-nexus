@@ -1,4 +1,4 @@
-# v0.1.0 release review / 首发核对
+# v0.1.1 release review / 发布核对
 
 ## Included
 
@@ -21,6 +21,8 @@
 - Real Agent commands, status integrations, SSH interactions and non-Windows desktop clients.
 - Gallery inclusion. The current preview is illustrative; replace it with a clean live screenshot if required for submission.
 
-## First publication
+## v0.1.1
 
-Owner: HyprRion. Repository: herdr-nexus. Version: v0.1.0. Recommended first release: pre-release. Main topic: herdr-layout. Do not claim official endorsement. Inspect the packaged archive before changing the private repository to public.
+- Repeated all 12 isolated Herdr App 0.1.21 checks. Each exited with code 0.
+- Inspected the 1920 × 868 sample PNG. Checked the palette function on light and dark backgrounds.
+- This is a community preview by HyprRion. The sample image is illustrative; live Git Graph interactions and theme rendering on a receiving machine remain unverified.

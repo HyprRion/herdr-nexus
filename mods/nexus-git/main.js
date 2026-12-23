@@ -44,6 +44,7 @@ import {
 import {
   countLines,
   formatRelativeTime,
+  gitTheme,
   getLaneColor,
   getStatusColor,
   parseRefs,
@@ -5234,7 +5235,7 @@ export default class GitGraph extends View {
               .truncate()
               .text_size(11)
               .when(row.isDir, (e) => e.font_medium())
-              .text_color(color(t.foreground))
+              .text_color(color(row.isDir ? t.foreground : getStatusColor(status, t)))
               .child(row.name)
           )
           .when(!row.isDir && !row.file?.nestedRepo, (e) =>
@@ -10003,7 +10004,7 @@ export default class GitGraph extends View {
     }
     const visible = this.isViewVisible();
     this.wasVisible = visible;
-    const t = theme();
+    const t = gitTheme(theme());
     const p = props();
     // Docked in a layout panel (Herdr's Changes slot, for example): draw a card
     // like the Files panel and offer a way to open the full graph in a tab.
@@ -10075,7 +10076,7 @@ export default class GitGraph extends View {
             h_flex()
               .gap(6)
               .items_center()
-              .child(svg("mods/nexus-git/icons/branch.svg").size(15).text_color(color(t.accent)))
+              .child(image("mods/nexus-git/icons/git.svg").size(18).flex_none())
               .when(!isCompact, (e) =>
                 e.child(div().font_semibold().text_size(13).child("Git Graph"))
               )
@@ -10110,7 +10111,7 @@ export default class GitGraph extends View {
                 this.branchDropdownOpen = !this.branchDropdownOpen;
                 cx.notify();
               })
-              .child(svg("mods/nexus-git/icons/branch.svg").size(11).text_color(color(t.accent)))
+              .child(svg("mods/nexus-git/icons/branch.svg").size(12).text_color(color(t.ansi4)))
               .child(
                 div()
                   .when(isCompact, (e) => e.flex_1().min_w(0))

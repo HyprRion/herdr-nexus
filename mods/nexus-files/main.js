@@ -262,7 +262,8 @@ export default class Files extends View {
           if (request.urgent && request.after > started) context.catchUp = true;
           if (status?.code === 0) for (const entry of status.stdout.split("\0").filter(Boolean).slice(0, TOTAL)) {
             const xy = entry.slice(0, 2);
-            marks[`${root}/${entry.slice(3)}`] = xy === "??" || xy.includes("A") ? "A" : xy.includes("U") ? "U" : xy.includes("D") ? "D" : "M";
+            marks[`${root}/${entry.slice(3)}`] = xy.includes("U") || xy === "AA" || xy === "DD" ? "U" :
+              xy.includes("D") ? "D" : xy === "??" || xy.includes("A") ? "A" : "M";
           }
         } else {
           context.watchAt = Date.now();
@@ -472,7 +473,7 @@ export default class Files extends View {
         .child(entry.dir ? svg(`mods/nexus-files/chevron-${open ? "down" : "right"}.svg`).size(12).flex_none().text_color(t.dim) : div().w(12).flex_none())
         .child(svg(`mods/nexus-files/${entry.dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(t.muted))
         .child(div().flex_1().min_w(0).truncate().child(entry.name))
-        .when(Boolean(mark), el => el.child(div().flex_none().text_size(11).text_color(mark === "A" ? t.ansi2 : mark === "D" || mark === "U" ? t.ansi1 : t.blocked).child(mark)))
+        .when(Boolean(mark), el => el.child(div().flex_none().text_size(11).text_color(t.gitStatus[mark] ?? t.muted).child(mark)))
         .child(this.copyPathButton(t, path))
         .when(window()?.platform === "windows", el =>
           el.child(this.action(t, "file-transfer-" + path,
@@ -487,7 +488,16 @@ export default class Files extends View {
 
   render(cx) {
     if (!checking() && filesVisible() && key() !== this.context?.key) this.refresh(cx);
-    const t = theme();
+    // Standalone Mods cannot share imports. Match nexus-git for porcelain marks.
+    const base = theme();
+    const rgb = base.background.slice(1, 7);
+    const light = [0, 2, 4].reduce((sum, i, n) => {
+      const c = parseInt(rgb.slice(i, i + 2), 16) / 255;
+      return sum + [0.2126, 0.7152, 0.0722][n] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    }, 0) > 0.5;
+    const t = { ...base, gitStatus: light
+      ? { A: "#007640", M: "#965100", D: "#CC2337", U: "#B42082" }
+      : { A: "#38DF87", M: "#FFB342", D: "#FF6274", U: "#FF70C1" } };
     return v_flex().id("files").size_full().min_h(0).rounded(10).overflow_hidden().bg(t.background).border_1().border_color(t.border).text_color(t.foreground).text_size(13)
       .child(h_flex().h(36).flex_none().pl(14).pr(9).gap(6).items_center().text_size(12).border_b(1).border_color(t.border)
         .child(div().font_semibold().child("Files"))

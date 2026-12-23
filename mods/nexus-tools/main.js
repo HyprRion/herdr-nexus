@@ -325,7 +325,8 @@ export default class Tabs extends View {
     };
     const panelButton = (id, label, icon) => {
       const on = panel && !panel.hidden && body?.active === id;
-      return button(`panel-${id}`, svg(icon).size(15), label, () => {
+      const glyph = id === "git-graph" ? image(icon).size(18) : svg(icon).size(15);
+      return button(`panel-${id}`, glyph, label, () => {
           if (on) run("layout.hide", { id: "panel" });
           else { run("layout.select", { stack: "panel-body", child: id }); run("layout.show", { id: "panel" }); }
         }, { on });
@@ -341,7 +342,7 @@ export default class Tabs extends View {
       .when(enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/files/file.svg")))
       .child(panelButton("reader", "Markdown Reader", "mods/nexus-reader/book.svg"))
       .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
-      .child(panelButton("git-graph", "Git Graph", "mods/nexus-git/icons/branch.svg"))
+      .child(panelButton("git-graph", "Git Graph", "mods/nexus-git/icons/git.svg"))
       .children(["claude", "codex", "opencode", "antigravity"].map(launchButton));
   }
 }

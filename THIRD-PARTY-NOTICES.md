@@ -29,7 +29,7 @@ Reviewed on 2026-12-23 for the first Herdr Nexus distribution. This is a source 
 
 Editor language, formatter and external-editor helper files and six UI icons matched the public Editor source before Nexus modifications. Editor's Apache-2.0 license is present at commit 9a6190a0d256bd292071ad493e3301dbff9a4721.
 
-The installed Git Graph 0.1.1 helper matched commit ec58891850d7f2723d585eaaf487e890f34df484, which lacked a root license file. Nexus was subsequently based on the 0.1.2 tree at d3fc8f4be72d948cee993c161447c9284030d282, where the author added MIT. The existing sidebar and editor changes were merged into that licensed source. Original helper and icons from that tree are used.
+The installed Git Graph 0.1.1 helper matched commit ec58891850d7f2723d585eaaf487e890f34df484, which lacked a root license file. Nexus was subsequently based on the 0.1.2 tree at d3fc8f4be72d948cee993c161447c9284030d282, where the author added MIT. The existing sidebar and editor changes were merged into that licensed source. The helper includes Nexus palette changes. The unmodified bundled Git icon is reused in the toolbar, graph header and preview.
 
 The three Revive icons match v0.11.0 blob IDs. The four Agent SVG path sets match Herdr's provided icon path sets. Our rounded backgrounds and transforms change presentation, with attribution retained.
 

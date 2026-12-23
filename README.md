@@ -6,6 +6,8 @@
 
 ![Herdr Nexus](preview.png)
 
+点击左下角橙色 Git 图标，在右侧打开 Git Graph。选择 Working Tree 查看文件变更：绿色 A 新增、橙色 M 修改、红色 D 删除、粉色 U 冲突。
+
 预览用示例数据重绘，展示布局和控件。它不是安装完成后的实机验收截图。Herdr Nexus 是 HyprRion 维护的社区作品，与 Herdr、各 Agent 厂商没有隶属关系。
 
 ## 你会得到什么

@@ -1,9 +1,9 @@
-# Herdr Nexus v0.1.0 — Windows preview
+# Herdr Nexus v0.1.1 — Git Graph preview
 
-A Herdr layout for running Agent sessions side by side on a wide display. Includes pinned spaces, independent pane headers, terminal cards, files, Markdown, editing and Git Graph.
+左下角的橙色 Git 图标可打开右侧 Git Graph。新版样图展示分支合并、标签和工作区变更。深浅主题分别配色，保留 A / M / D / U 标记；文件树修复了双方新增或双方删除同一文件时的冲突识别。
 
-首个 Windows 预览版。中间并排运行 Agent，右侧集中放置终端、文件、Markdown、编辑器和 Git 视图。附带 Noto CJK 字体和四个白底圆角启动图标。
+Open Git Graph from the orange Git icon. The illustrated preview shows branch history and working-tree changes. New light and dark palettes distinguish branch lanes and file states. Files now reports both-added and both-deleted conflicts as U.
 
-Download the ZIP, extract it and read docs/INSTALL.md before running install.ps1 with PowerShell 7.2+. Existing configurations are preserved through separate component names and scoped shortcuts. Context hooks, SSH support and optional terminal font setup require additional configuration.
+**Windows preview** · Download herdr-nexus-v0.1.1.zip, extract it and read docs/INSTALL.md before using PowerShell 7.2+. Existing Nexus installs must be archived before reinstalling. For an unmodified v0.1.0 install, the changed runtime files are mods/nexus-git/main.js, mods/nexus-git/git-logic.js, mods/nexus-tools/main.js and mods/nexus-files/main.js.
 
-12 Mods passed isolated Herdr App 0.1.21 load checks. A clean-machine installation and live SSH interactions have not yet been verified. See docs/RELEASE-REVIEW.md and THIRD-PARTY-NOTICES.md.
+All 12 Mods passed isolated load checks on Herdr App 0.1.21. A clean-machine installation and live SSH interactions remain unverified. See docs/RELEASE-REVIEW.md and THIRD-PARTY-NOTICES.md.

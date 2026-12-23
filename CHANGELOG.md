@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.1.0 — prepared for first publication
+## 0.1.1 — Git Graph preview
+
+- Show a sample branch history and working tree in the right sidebar of the preview.
+- Use the bundled orange Git icon in the launcher and graph header.
+- Give graph lanes, references and changed files distinct light and dark palettes.
+- Match Files and Git Graph status letters: A green, M orange, D red and U pink.
+- Classify both-added and both-deleted conflicts as U in Files.
+
+## 0.1.0 — first Windows preview
 
 - Exported the daily Herdr layout with separate nexus-* Mod names.
 - Included Agent pane headers, sidebar tools, terminal cards, Markdown and editing.

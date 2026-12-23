@@ -88,33 +88,27 @@ export function formatRelativeTime(epochSec, short = false) {
   return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
+// Panel-local colors: leave terminal ANSI slots and the app theme alone.
+export function gitTheme(t) {
+  const light = isLightColor(t.background);
+  const [blue, violet, green, amber, cyan, red, pink] = light
+    ? ["#0064CA", "#7833CD", "#007640", "#965100", "#006D83", "#CC2337", "#B42082"]
+    : ["#409FFF", "#B68AFF", "#38DF87", "#FFB342", "#28D6E8", "#FF6274", "#FF70C1"];
+  return {
+    ...t, ansi1: red, ansi2: green, ansi3: amber, ansi4: blue,
+    ansi5: violet, ansi6: cyan, working: amber,
+    gitLanes: [blue, violet, green, amber, cyan, pink, red],
+    gitStatus: { A: green, M: amber, D: red, U: pink, R: cyan, C: violet },
+  };
+}
+
 export function getLaneColor(idx, t) {
-  const palette = [
-    t.accent,
-    t.ansi2,
-    t.ansi4,
-    t.ansi5,
-    t.ansi3,
-    t.ansi6,
-    t.ansi1,
-    t.working,
-    t.done,
-  ].filter(Boolean);
-  return palette[Math.abs(idx) % palette.length] || t.accent || "#3b82f6";
+  const lanes = t.gitLanes ?? gitTheme(t).gitLanes;
+  return lanes[Math.abs(idx) % lanes.length];
 }
 
 export function getStatusColor(status, t) {
-  switch (status) {
-    case "A":
-      return t.ansi2;
-    case "D":
-      return t.ansi1;
-    case "U":
-      return t.ansi3;
-    case "M":
-    default:
-      return t.ansi4;
-  }
+  return (t.gitStatus ?? gitTheme(t).gitStatus)[status] ?? t.ansi4;
 }
 
 /**
