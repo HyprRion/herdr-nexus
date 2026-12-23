@@ -10076,7 +10076,7 @@ export default class GitGraph extends View {
             h_flex()
               .gap(6)
               .items_center()
-              .child(image("mods/nexus-git/icons/git.svg").size(18).flex_none())
+              .child(svg("mods/nexus-git/icons/branch.svg").size(15).text_color(color(t.accent)))
               .when(!isCompact, (e) =>
                 e.child(div().font_semibold().text_size(13).child("Git Graph"))
               )
@@ -10111,7 +10111,7 @@ export default class GitGraph extends View {
                 this.branchDropdownOpen = !this.branchDropdownOpen;
                 cx.notify();
               })
-              .child(svg("mods/nexus-git/icons/branch.svg").size(12).text_color(color(t.ansi4)))
+              .child(svg("mods/nexus-git/icons/branch.svg").size(11).text_color(color(t.accent)))
               .child(
                 div()
                   .when(isCompact, (e) => e.flex_1().min_w(0))

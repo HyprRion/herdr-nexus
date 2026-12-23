@@ -28,7 +28,7 @@ if (!$SkipKeys) {
 $cli = Get-Command herdr-app.exe -ErrorAction SilentlyContinue
 $exe = if ($cli) {$cli.Source} else {"$env:LOCALAPPDATA\Programs\herdr-app\herdr-app.exe"}
 if (!(Test-Path -LiteralPath $exe)) { throw 'Cannot find herdr-app.exe.' }
-if (!$PSCmdlet.ShouldProcess($AppHome, "Install Herdr Nexus v0.1.2; keys: $added; paste: $ClaudePaste; terminal font: $TerminalFont")) {return}
+if (!$PSCmdlet.ShouldProcess($AppHome, "Install Herdr Nexus v0.1.3; keys: $added; paste: $ClaudePaste; terminal font: $TerminalFont")) {return}
 $save = Join-Path $AppHome ('backups\nexus-' + [guid]::NewGuid().ToString('N'))
 $stage = Join-Path $save 'stage'
 [IO.Directory]::CreateDirectory($stage) | Out-Null

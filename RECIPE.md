@@ -10,7 +10,7 @@ The root is a row. A 302 px sidebar has a 46 px window bar, weighted Spaces and 
 
 Each Agent pane has a 36 px header and a 10 px corner radius. The four launchers, Agent list and pane headers use matching rounded icons. Other icons follow the program table. Model, used and total tokens, percentage, usage ring and command buttons sit on the right. The UI font is Noto Sans CJK SC. Terminal text requests JetBrainsLxgwNerdMono at 13 px with weight 400 and falls back when unavailable. Colors use the paper and graphite themes.
 
-The sample shows Git Graph open in a widened right panel. Select its orange Git icon in the launcher to open it. Blue, violet and green lanes separate branches. Changed files use green (A), orange (M), red (D) and pink (U); the letters remain visible on both light and dark backgrounds.
+The sample shows Git Graph open in a widened right panel. Select the branch icon in the launcher to open it. Blue, violet and green lanes separate branches. Changed files use green (A), orange (M), red (D) and pink (U); the letters remain visible on both light and dark backgrounds.
 
 ## How it behaves
 

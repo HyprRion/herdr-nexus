@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — Restore branch icons
+
+- Restore the original branch icons in the launcher, Git Graph header and branch selector.
+- Update the sample preview. Keep the light and dark graph palettes and file status colors.
+
 ## 0.1.2 — Licensing update
 
 - Added MITNC-1.0 for new HyprRion-owned contributions starting in this release.

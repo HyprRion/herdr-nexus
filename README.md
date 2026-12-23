@@ -6,7 +6,7 @@ A Herdr Desktop layout for ultrawide displays, parallel coding agents and SSH wo
 
 ![Herdr Nexus](preview.png)
 
-Click the orange Git icon at the bottom left to open Git Graph. Select Working Tree to see added (green A), modified (orange M), deleted (red D) and conflicted (pink U) files.
+Click the branch icon at the bottom left to open Git Graph. Select Working Tree to see added (green A), modified (orange M), deleted (red D) and conflicted (pink U) files.
 
 The preview is a reconstruction with sample data. It is not a screenshot of a completed installation.
 

@@ -1,4 +1,4 @@
-# v0.1.2 release review / 发布核对
+# v0.1.3 release review / 发布核对
 
 ## Included
 
@@ -33,3 +33,8 @@
 - Limited MITNC to new HyprRion-owned material after baseline 226c36a and preserved all upstream component licenses.
 - Left the published v0.1.0 and v0.1.1 tags unchanged.
 - Added `CLAUDE.md` as a repository policy statement. The license remains the authoritative legal text.
+
+## v0.1.3 branch icons
+
+- Restored the original Git Graph launcher, title and selector icons from v0.1.0. The graph palette and file status indicators are unchanged.
+- The sample image uses fictitious data. Live SSH interactions on a receiving machine remain unverified.
