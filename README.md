@@ -1,39 +1,28 @@
 # Herdr Nexus
 
-[English](README.en.md) · [安装指南](docs/INSTALL.md) · [组件与许可](THIRD-PARTY-NOTICES.md) · [发布检查](docs/RELEASE-REVIEW.md)
+[简体中文](README.zh-CN.md) · [Install](docs/INSTALL.md) · [Licenses](THIRD-PARTY-NOTICES.md) · [Release review](docs/RELEASE-REVIEW.md)
 
-为超宽屏、多 Agent 并行开发和 SSH 工作打造的 Herdr Desktop 布局。
+A Herdr Desktop layout for ultrawide displays, parallel coding agents and SSH workspaces. A community project maintained by HyprRion.
 
 ![Herdr Nexus](preview.png)
 
-点击左下角橙色 Git 图标，在右侧打开 Git Graph。选择 Working Tree 查看文件变更：绿色 A 新增、橙色 M 修改、红色 D 删除、粉色 U 冲突。
+Click the orange Git icon at the bottom left to open Git Graph. Select Working Tree to see added (green A), modified (orange M), deleted (red D) and conflicted (pink U) files.
 
-预览用示例数据重绘，展示布局和控件。它不是安装完成后的实机验收截图。Herdr Nexus 是 HyprRion 维护的社区作品，与 Herdr、各 Agent 厂商没有隶属关系。
+The preview is a reconstruction with sample data. It is not a screenshot of a completed installation.
 
-## 你会得到什么
+## Features
 
-- 左侧按工作空间和设备组织 Agent，只在侧栏显示状态灯。
-- 中间让 Agent 并排显示，每个分屏都有独立标题栏、改名、历史和压缩按钮。
-- 右侧集中放终端卡片、文件、Markdown、编辑器、Changes 和 Git Graph。
-- 工作空间可固定，关完 Agent 后保留入口。Alt+Space 等宽排列当前分屏。
-- Windows 与 SSH 文件树均有复制路径，Windows 客户端支持导入、上传和下载文件及文件夹。
-- 本机与 SSH 启动入口会按目标设备查找 Agent。已配置的上下文来源可显示模型、用量、百分比和圆环。
-- 沿用 Herdr 原生按钮、主题色和目录监听，支持窗口隐藏时暂停相关读取。
+- A workspace and Agent sidebar with status indicators and machine grouping.
+- Parallel Agent panes, each with its own session header and native rename, history and compact actions.
+- Sidebar tools for terminal cards, files, Markdown, editing, Changes and Git Graph.
+- Pinned spaces, equal pane widths and Agent launch buttons that follow the workspace machine.
+- Copy paths for local and SSH files. Windows import and SFTP transfers.
+- Model and token usage when the required Agent integration is configured.
+- Bundled Noto CJK UI font and rounded Agent launcher icons with license notices.
 
-## 先决条件
+## Install on Windows
 
-| 项目 | 首版范围 |
-| --- | --- |
-| 桌面系统 | Windows，安装脚本需要 PowerShell 7.2+ |
-| Herdr | 此导出在 App 0.1.21 API 上完成加载检查，其他版本需重新检查 |
-| Core | 日常定制来源使用 Core 0.1.23，远端 Core 0.1.22 |
-| 基本工具 | Git 与 Node.js，建议 Node.js 22.13+ |
-| Agent | 在对应设备上自行安装并配置 Claude Code、Codex、OpenCode 或 Antigravity |
-| SSH 文件传输 | Windows OpenSSH sftp，直连的 SSH 配置别名和远端读写权限 |
-
-## 安装
-
-下载并解压完整仓库或 Release 包，在 PowerShell 7 里进入该目录。
+Requires PowerShell 7.2+, Herdr Desktop, Git and Node.js. Load checks used App 0.1.21. Other App versions and non-Windows clients need separate verification.
 
 ```powershell
 .\install.ps1 -WhatIf
@@ -41,45 +30,22 @@
 herdr-app do layout.switch --name herdr-nexus
 ```
 
-脚本新建 Nexus 专用文件和快捷键区段。遇到已有 Nexus 组件会停止，安装前会把可能改动的按键文件保存到 Herdr 备份目录。不会自动切换你的布局。
+Existing Nexus component names are refused. New key sections are merged, with a backup. The installer leaves activation to you.
 
-仅复制布局无法获得全部功能。请看[安装指南](docs/INSTALL.md)，了解可选字体、图片粘贴和上下文集成。
+Optional flags include `-ClaudePaste` to compile the local clipboard helper and `-TerminalFont` to download the original terminal font with a pinned checksum. The font is fetched from its author, not redistributed here, because its embedded OFL notice differs from its repository wording.
 
-## 字体和图标
+Agent hooks and SSH readers are optional manual setup. See [the install guide](docs/INSTALL.md).
 
-界面字体随包附带 Noto Sans CJK SC Regular 2.004 及 OFL 许可。四个 Agent 的白底圆角图标也随包附带，基于 Herdr 提供的 LobeHub 图标改制，保留 MIT 署名。
+## Scope
 
-终端沿用 JetBrainsLxgwNerdMono 字体名称，未安装时由 Herdr 回退到自带字体。该字体 v1.3 的内部 OFL 声明和项目“个人使用”表述有差异，因此仓库不存放它的二进制文件。用户可选择从作者发布页下载校验。
+Headers belong to panes inside Herdr tabs. Context data depends on each CLI and may be unavailable. SSH file transfers require direct aliases. Local Antigravity database watching is local only. Revive restoration is a separate upstream installation.
 
-```powershell
-.\install.ps1 -TerminalFont
-```
+This package contains no workspace history, credentials, SSH configuration or user sessions. The first distribution has passed isolated Mod load checks. Interactive installation and remote transfers on a recipient machine remain unverified. See [release review](docs/RELEASE-REVIEW.md).
 
-许可核查详情和来源见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。品牌图形用于辨认对应工具，不代表厂商认可本项目。
+## Remove
 
-## 使用边界
+Switch to another layout before running `.\uninstall.ps1`. It archives Nexus files and removes only unchanged package key bindings. Hooks and live terminals are left intact.
 
-- 分屏标题栏是 Herdr pane header。底层仍保留 Herdr 的 tab 和 pane 结构。
-- 改名发送 Agent 的原生命令，效果取决于 CLI 的支持情况。
-- 用量需要 Agent 状态栏、Hook 或插件提供数据。没有配置来源时显示占位，不会自动获取。
-- SSH 的上下文读取器需要部署到目标设备。本机 Antigravity 标题数据库监听只在本机启用。
-- 会话恢复由社区 Revive 提供，单独安装和配置，本包不自动启用它的 Hook。
-- 打开的会话、SSH 主机、Token、账户配置和个人工作空间不随包分发。
-- 首版不能承诺跨平台及所有 Agent 版本兼容。已完成的检查和未完成的交互验证列在[发布检查](docs/RELEASE-REVIEW.md)。
+## License
 
-## 卸载与更新
-
-先在 Herdr 中切回其他布局，再执行。
-
-```powershell
-.\uninstall.ps1 -WhatIf
-.\uninstall.ps1
-```
-
-脚本把 Nexus 布局和 Mod 移入备份目录，只移除本包仍保持原值的快捷键。可选的 Agent 配置由用户单独管理，卸载不会终止会话。更新时先备份本地修改，卸载旧副本后安装新版。
-
-## 致谢与许可
-
-本仓库原创改动采用 Apache-2.0。第三方文件继续遵循自身许可。Herdr 提供底层窗口与 Mod API，社区 Editor、Git Graph、Revive 和图标项目提供了可复用的实现。
-
-详见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 和[第三方说明](THIRD-PARTY-NOTICES.md)。
+Original changes use Apache-2.0. Upstream components retain their respective licenses. See [third-party notices](THIRD-PARTY-NOTICES.md).
