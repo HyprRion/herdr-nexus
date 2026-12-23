@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <title>opencode</title>
+  <rect width="24" height="24" rx="5" fill="#fff"/>
+  <g transform="translate(2.88 2.88) scale(0.76)" fill="#252935" fill-rule="evenodd">
+    <path d="M16 6H8v12h8V6zm4 16H4V2h16v20z" xmlns="http://www.w3.org/2000/svg"></path>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "name": "nexus-git",
+  "version": "0.1.2",
+  "title": "Git Graph",
+  "description": "Git graph with branch lanes, commit history, working-tree inspection, stash rows, and diff tabs",
+  "place": "none",
+  "focusable": true
+}

@@ -1,0 +1,14 @@
+{
+  "layout:herdr-nexus": {
+    "alt-space": "nexus-tools.equalize",
+    "ctrl-shift-t": "nexus-tools.shell",
+    "ctrl-shift-o": "nexus-tools.shell",
+    "ctrl-shift-e": "nexus-tools.shell"
+  },
+  "mod:nexus-editor": {
+    "ctrl-s": "nexus-editor.save",
+    "alt-z": "nexus-editor.wrap",
+    "ctrl-g": "nexus-editor.goto",
+    "ctrl-shift-m": "nexus-editor.preview"
+  }
+}
